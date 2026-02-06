@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>คำนวณดอกเบี้ยเงินกู้</title>
+<style>
+body {
+    background:#0f172a;
+    color:#e5e7eb;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box {
+    background:#020617;
+    padding:25px;
+    border-radius:10px;
+    width:300px;
+}
+input, button {
+    width:100%;
+    margin-top:10px;
+    padding:8px;
+    border:none;
+    border-radius:5px;
+}
+button {
+    background:#22c55e;
+    font-weight:bold;
+    cursor:pointer;
+}
+.result {
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3>💰 คำนวณดอกเบี้ยเงินกู้</h3>
+
+<input id="money" type="number" placeholder="เงินต้น (บาท)">
+<input id="rate" type="number" placeholder="ดอกเบี้ย % ต่อปี">
+<input id="year" type="number" placeholder="จำนวนปี">
+
+<button onclick="calc()">คำนวณ</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calc(){
+    let m = money.value;
+    let r = rate.value / 100;
+    let y = year.value;
+
+    let interest = m * r * y;
+    let total = Number(m) + interest;
+
+    result.innerHTML =
+        "ดอกเบี้ย: " + interest.toFixed(2) + " บาท<br>" +
+        "ยอดรวม: " + total.toFixed(2) + " บาท";
+}
+</script>
+
+</body>
+</html>
